@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryppl — Chat Screen Wireframe</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #EDEEF2; --surface: #FFFFFF; --border: #D8DAE5; --border2: #C4C7D8;
+    --text1: #1A1D2E; --text2: #555A78; --text3: #9096B8;
+    --accent: #4A5CF7; --accent-l: #EEF0FE;
+    --green: #1DA85A; --green-l: #E8F8EF;
+    --amber: #E89B2A; --amber-l: #FEF5E7;
+    --comp: #8B5CF6; --comp-l: #F3EFFE;
+    --ai-bubble: #F0F1F9; --user-bubble: #4A5CF7;
+    --radius: 12px;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); min-height: 100vh; padding: 32px 24px 60px; color: var(--text1); }
+
+  /* Page header */
+  .page-header { max-width: 1120px; margin: 0 auto 24px; }
+  .page-header h1 { font-size: 22px; font-weight: 600; }
+  .page-header p  { font-size: 13px; color: var(--text2); margin-top: 4px; line-height: 1.5; }
+  .doc-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .tag { font-size: 11px; font-family: 'DM Mono', monospace; background: var(--surface); border: 1px solid var(--border); color: var(--text2); padding: 3px 8px; border-radius: 6px; }
+  .tag.accent { background: var(--accent-l); border-color: #C0C6FB; color: var(--accent); }
+  .tag.comp   { background: var(--comp-l);   border-color: #D6C4FB; color: var(--comp); }
+
+  /* State switcher */
+  .state-bar { max-width: 1120px; margin: 0 auto 28px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .state-label { font-size: 12px; font-weight: 500; color: var(--text3); font-family: 'DM Mono', monospace; margin-right: 4px; }
+  .state-btn { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 20px; border: 1.5px solid var(--border2); background: var(--surface); color: var(--text2); cursor: pointer; transition: all .15s; }
+  .state-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .state-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Layout */
+  .wireframe-layout { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 320px 260px; gap: 28px; align-items: start; }
+
+  /* Phone */
+  .phone-wrap { display: flex; justify-content: center; }
+  .phone { width: 320px; background: #1A1D2E; border-radius: 44px; padding: 14px; box-shadow: 0 32px 80px rgba(26,29,46,.22); }
+  .phone-inner { background: #F4F5F9; border-radius: 32px; overflow: hidden; min-height: 640px; display: flex; flex-direction: column; }
+
+  /* Status bar */
+  .status-bar { background: var(--surface); padding: 10px 18px 6px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+  .status-time { font-size: 13px; font-weight: 600; color: var(--text1); }
+  .status-dots { display: flex; gap: 4px; }
+  .sdot { width: 6px; height: 6px; border-radius: 50%; background: var(--text1); }
+
+  /* Chat header */
+  .chat-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 16px 12px; flex-shrink: 0; }
+  .chat-header-row { display: flex; align-items: center; gap: 10px; }
+  .back-btn { font-size: 18px; color: var(--accent); cursor: pointer; line-height: 1; }
+  .chat-title { flex: 1; }
+  .chat-name { font-size: 15px; font-weight: 600; color: var(--text1); }
+  .chat-sub  { font-size: 10px; color: var(--text3); font-family: 'DM Mono', monospace; }
+  .chat-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-l); border: 1.5px solid #C0C6FB; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+
+  /* Memory bar */
+  .memory-bar { background: var(--green-l); border-bottom: 1px solid #A8E6C3; padding: 6px 16px; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .memory-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+  .memory-text { font-size: 10px; font-family: 'DM Mono', monospace; color: #0A5C30; }
+
+  /* Thread */
+  .chat-thread { flex: 1; overflow-y: auto; padding: 14px 14px 8px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+
+  /* Bubbles */
+  .bubble-row { display: flex; align-items: flex-end; gap: 7px; }
+  .bubble-row.user { flex-direction: row-reverse; }
+  .bubble-avatar { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; }
+  .av-ai   { background: var(--accent-l); color: var(--accent); }
+  .av-user { background: var(--accent); color: #fff; }
+  .bubble { max-width: 75%; padding: 10px 12px; border-radius: 16px; font-size: 12px; line-height: 1.55; }
+  .bubble-ai   { background: var(--surface); color: var(--text1); border-bottom-left-radius: 4px; border: 1px solid var(--border); }
+  .bubble-user { background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+  .bubble-time { font-size: 9px; color: var(--text3); font-family: 'DM Mono', monospace; margin-top: 3px; }
+  .bubble-row.user .bubble-time { text-align: right; }
+
+  /* Suggested prompts */
+  .prompts-row { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+  .prompt-chip { background: var(--surface); border: 1.5px solid var(--accent-l); border-radius: 20px; padding: 7px 12px; font-size: 11px; color: var(--accent); font-weight: 500; cursor: pointer; text-align: left; }
+  .prompt-chip:hover { background: var(--accent-l); }
+
+  /* Food card */
+  .food-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--green); border-radius: 12px; padding: 12px 14px; margin-top: 4px; }
+  .food-card-title { font-size: 12px; font-weight: 600; color: var(--text1); margin-bottom: 6px; }
+  .food-macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+  .macro-chip { background: var(--bg); border-radius: 8px; padding: 6px 8px; text-align: center; }
+  .macro-val { font-size: 13px; font-weight: 600; color: var(--text1); }
+  .macro-lbl { font-size: 9px; color: var(--text3); font-family: 'DM Mono', monospace; text-transform: uppercase; }
+  .food-actions { display: flex; gap: 6px; }
+  .food-btn { flex: 1; padding: 6px; border-radius: 8px; font-size: 11px; font-weight: 500; cursor: pointer; text-align: center; font-family: 'DM Sans', sans-serif; border: none; }
+  .food-btn-confirm { background: var(--green); color: #fff; }
+  .food-btn-edit    { background: var(--bg); color: var(--text2); border: 1px solid var(--border); }
+
+  /* Voice state */
+  .voice-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; text-align: center; }
+  .voice-listening { font-size: 11px; color: var(--accent); font-weight: 500; font-family: 'DM Mono', monospace; margin-bottom: 10px; }
+  .waveform { display: flex; align-items: center; justify-content: center; gap: 3px; height: 32px; margin-bottom: 10px; }
+  .wbar { width: 3px; background: var(--accent); border-radius: 99px; animation: wave 1.2s ease-in-out infinite; }
+  .wbar:nth-child(1)  { height: 8px;  animation-delay: 0s; }
+  .wbar:nth-child(2)  { height: 18px; animation-delay: .1s; }
+  .wbar:nth-child(3)  { height: 26px; animation-delay: .2s; }
+  .wbar:nth-child(4)  { height: 20px; animation-delay: .3s; }
+  .wbar:nth-child(5)  { height: 28px; animation-delay: .4s; }
+  .wbar:nth-child(6)  { height: 22px; animation-delay: .3s; }
+  .wbar:nth-child(7)  { height: 16px; animation-delay: .2s; }
+  .wbar:nth-child(8)  { height: 10px; animation-delay: .1s; }
+  .wbar:nth-child(9)  { height: 24px; animation-delay: .2s; }
+  .wbar:nth-child(10) { height: 14px; animation-delay: .3s; }
+  .wbar:nth-child(11) { height: 8px;  animation-delay: .4s; }
+  @keyframes wave { 0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.8)} }
+  .voice-transcript { font-size: 11px; color: var(--text2); font-style: italic; }
+  .voice-stop { display: inline-block; margin-top: 8px; font-size: 10px; color: var(--text3); font-family: 'DM Mono', monospace; }
+
+  /* Typing indicator */
+  .typing { display: flex; align-items: center; gap: 4px; padding: 8px 12px; background: var(--surface); border-radius: 16px; border-bottom-left-radius: 4px; border: 1px solid var(--border); width: fit-content; }
+  .tydot { width: 6px; height: 6px; border-radius: 50%; background: var(--text3); animation: ty 1.2s ease-in-out infinite; }
+  .tydot:nth-child(2) { animation-delay: .2s; }
+  .tydot:nth-child(3) { animation-delay: .4s; }
+  @keyframes ty { 0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)} }
+
+  /* Date divider */
+  .date-divider { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .date-line { flex: 1; height: 1px; background: var(--border); }
+  .date-text { font-size: 10px; color: var(--text3); font-family: 'DM Mono', monospace; white-space: nowrap; }
+
+  /* Input bar */
+  .input-bar { background: var(--surface); border-top: 1px solid var(--border); padding: 10px 14px 14px; flex-shrink: 0; }
+  .input-row { display: flex; align-items: center; gap: 8px; }
+  .input-field { flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 9px 14px; font-size: 12px; color: var(--text2); font-family: 'DM Sans', sans-serif; }
+  .voice-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .send-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+
+  /* Bottom nav */
+  .bottom-nav { background: var(--surface); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 12px; flex-shrink: 0; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
+  .nav-icon { font-size: 18px; }
+  .nav-lbl  { font-size: 9px; color: var(--text3); font-family: 'DM Mono', monospace; }
+  .nav-item.active .nav-lbl { color: var(--accent); }
+  .nav-dot  { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+
+  /* Callout badge */
+  .cbadge { position: absolute; top: -8px; right: -8px; width: 20px; height: 20px; border-radius: 50%; font-size: 10px; font-weight: 700; font-family: 'DM Mono', monospace; display: flex; align-items: center; justify-content: center; color: white; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+
+  /* Annotations */
+  .annotations-panel { display: flex; flex-direction: column; gap: 12px; }
+  .panel-title { font-size: 11px; font-family: 'DM Mono', monospace; font-weight: 500; color: var(--text3); letter-spacing: .08em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+  .ann-item { display: flex; gap: 10px; align-items: flex-start; }
+  .ann-num  { width: 20px; height: 20px; border-radius: 50%; font-size: 10px; font-weight: 700; font-family: 'DM Mono', monospace; display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0; margin-top: 1px; }
+  .ann-title { font-size: 12px; font-weight: 600; color: var(--text1); }
+  .ann-desc  { font-size: 11px; color: var(--text2); margin-top: 2px; line-height: 1.55; }
+
+  /* States panel */
+  .states-panel { display: flex; flex-direction: column; gap: 10px; }
+  .state-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+  .state-card.active-state { border-color: var(--accent); background: var(--accent-l); }
+  .sc-title { font-size: 12px; font-weight: 600; color: var(--text1); display: flex; gap: 6px; align-items: center; }
+  .sc-desc  { font-size: 11px; color: var(--text2); margin-top: 5px; line-height: 1.5; }
+  .sc-tag   { font-size: 9px; font-family: 'DM Mono', monospace; background: var(--border); color: var(--text2); padding: 1px 6px; border-radius: 4px; }
+  .state-card.active-state .sc-tag { background: #C0C6FB; color: var(--accent); }
+  .design-rule { background: var(--surface); border: 1px dashed var(--border2); border-radius: var(--radius); padding: 12px 14px; margin-top: 4px; }
+  .dr-title { font-size: 12px; font-weight: 600; color: var(--text1); margin-bottom: 4px; }
+  .dr-desc  { font-size: 11px; color: var(--text2); line-height: 1.6; }
+
+  /* Wf note */
+  .wireframe-note { max-width: 1120px; margin: 16px auto 0; display: flex; gap: 8px; align-items: flex-start; font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; line-height: 1.5; }
+  .wf-label { background: var(--amber); color: white; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 600; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div>
+    <h1>Ryppl — Screen 2 of 8: Chat</h1>
+    <p>Universal action screen. All AI conversation, voice input, food logging, and reflections happen here. History is persistent across all sessions.</p>
+    <div class="doc-meta">
+      <span class="tag accent">Wireframe v1.0</span>
+      <span class="tag comp">Mobile First · 390pt</span>
+      <span class="tag">Phase 1 · MVP</span>
+      <span class="tag">For UI Handoff</span>
+    </div>
+  </div>
+</div>
+
+<div class="state-bar">
+  <span class="state-label">Chat state:</span>
+  <button class="state-btn active" onclick="showState('empty',this)">Day 1 — Empty</button>
+  <button class="state-btn" onclick="showState('history',this)">Active — History</button>
+  <button class="state-btn" onclick="showState('voice',this)">Voice — Recording</button>
+  <button class="state-btn" onclick="showState('food',this)">Food — Log confirm</button>
+</div>
+
+<div class="wireframe-layout">
+
+  <!-- Phone -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-inner">
+
+        <div class="status-bar">
+          <span class="status-time">9:41</span>
+          <div class="status-dots"><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div></div>
+        </div>
+
+        <div class="chat-header">
+          <div class="chat-header-row">
+            <span class="back-btn">‹</span>
+            <div class="chat-title">
+              <div class="chat-name">Ryppl</div>
+              <div class="chat-sub" id="chat-sub">Your wellness companion · Active</div>
+            </div>
+            <div class="chat-icon">🌊</div>
+          </div>
+        </div>
+
+        <div class="memory-bar" style="position:relative">
+          <div class="memory-dot"></div>
+          <span class="memory-text">Ryppl remembers your wellness journey</span>
+          <div class="cbadge" style="background:#1DA85A;right:-6px;top:-6px">1</div>
+        </div>
+
+        <div class="chat-thread" id="chat-thread">
+          <!-- Content injected by JS -->
+        </div>
+
+        <div class="input-bar" style="position:relative">
+          <div class="cbadge" style="background:var(--comp);right:-2px;top:-14px">5</div>
+          <div class="input-row">
+            <div class="input-field" id="input-placeholder">Ask Ryppl anything...</div>
+            <button class="voice-btn" style="position:relative">
+              🎙️
+              <div class="cbadge" style="background:var(--accent);right:-4px;top:-4px;width:16px;height:16px;font-size:9px">6</div>
+            </button>
+            <button class="send-btn">➤</button>
+          </div>
+        </div>
+
+        <div class="bottom-nav">
+          <div class="nav-item"><span class="nav-icon">🏠</span><span class="nav-lbl">Home</span></div>
+          <div class="nav-item active">
+            <span class="nav-icon">💬</span>
+            <div class="nav-dot"></div>
+            <span class="nav-lbl" style="color:var(--accent)">Chat</span>
+          </div>
+          <div class="nav-item"><span class="nav-icon">🎯</span><span class="nav-lbl">Goals</span></div>
+          <div class="nav-item"><span class="nav-icon">🍎</span><span class="nav-lbl">Food</span></div>
+          <div class="nav-item"><span class="nav-icon">📊</span><span class="nav-lbl">Metrics</span></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Annotations -->
+  <div class="annotations-panel">
+    <div class="panel-title">Component Notes</div>
+    <div class="ann-item">
+      <div class="ann-num" style="background:#1DA85A">1</div>
+      <div>
+        <div class="ann-title">Memory Bar</div>
+        <div class="ann-desc">Persistent green strip below header. Signals to the user that Ryppl has context. Always visible. Does not change.</div>
+      </div>
+    </div>
+    <div class="ann-item">
+      <div class="ann-num" style="background:#E84545">2</div>
+      <div>
+        <div class="ann-title">Welcome Message (Day 1)</div>
+        <div class="ann-desc">First AI message pre-populated on first open post-onboarding. Ryppl references health data already connected. Sets the companion tone immediately.</div>
+      </div>
+    </div>
+    <div class="ann-item">
+      <div class="ann-num" style="background:#E89B2A">3</div>
+      <div>
+        <div class="ann-title">Suggested Prompts (Day 1 only)</div>
+        <div class="ann-desc">Three prompt chips shown below welcome message on first session only. Disappear once user sends their first message. Never shown again after Day 1.</div>
+      </div>
+    </div>
+    <div class="ann-item">
+      <div class="ann-num" style="background:#8B5CF6">4</div>
+      <div>
+        <div class="ann-title">Food Confirmation Card</div>
+        <div class="ann-desc">Appears in thread after user logs food by voice or text. Shows meal name, estimated macros, confirm and edit buttons. Confirm syncs to Food History screen. Edit opens inline correction.</div>
+      </div>
+    </div>
+    <div class="ann-item">
+      <div class="ann-num" style="background:var(--comp)">5</div>
+      <div>
+        <div class="ann-title">Text Input Bar</div>
+        <div class="ann-desc">Always visible. Placeholder text is context-aware — changes based on time of day. Keyboard appears on tap. Send button activates when text is present.</div>
+      </div>
+    </div>
+    <div class="ann-item">
+      <div class="ann-num" style="background:var(--accent)">6</div>
+      <div>
+        <div class="ann-title">Voice Button</div>
+        <div class="ann-desc">Tapping activates voice recording. Waveform appears inline in the thread. Home screen speak button navigates here and auto-activates this button. Tap again to stop recording.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- States panel -->
+  <div class="states-panel">
+    <div class="panel-title">Screen States</div>
+
+    <div class="state-card active-state" id="sc-empty">
+      <div class="sc-title">Day 1 <span class="sc-tag">Active</span></div>
+      <div class="sc-desc">First session post-onboarding. Welcome message pre-populated. Three prompt chips shown. Health data already connected via onboarding flow.</div>
+    </div>
+
+    <div class="state-card" id="sc-history">
+      <div class="sc-title">Active — History</div>
+      <div class="sc-desc">Day 2 onward. Full conversation history visible. Date dividers separate sessions. No prompt chips shown. Thread scrolls back through all sessions.</div>
+    </div>
+
+    <div class="state-card" id="sc-voice">
+      <div class="sc-title">Voice — Recording</div>
+      <div class="sc-desc">Activated by voice button or from home screen speak button. Waveform appears inline in thread. Live transcript shown below waveform. Tap again to stop and send.</div>
+    </div>
+
+    <div class="state-card" id="sc-food">
+      <div class="sc-title">Food — Log confirm</div>
+      <div class="sc-desc">User types or speaks a meal. AI responds with a food card showing estimated macros. User confirms or edits. Confirmed entries sync to Food History screen.</div>
+    </div>
+
+    <div class="design-rule">
+      <div class="dr-title">Universal action screen</div>
+      <div class="dr-desc">Chat is the single entry point for all user actions — food logging, voice journaling, asking questions, receiving insights, and reflecting. All other screens are viewing surfaces. Users never need to leave Chat to interact with Ryppl.</div>
+    </div>
+
+    <div class="design-rule">
+      <div class="dr-title">Onboarding note</div>
+      <div class="dr-desc">Health data connection happens in the Onboarding flow — a separate screen sequence designed later. By the time a user reaches the Chat screen, their Apple Health or Android Health data is already connected.</div>
+    </div>
+  </div>
+</div>
+
+<div class="wireframe-note">
+  <span class="wf-label">WF NOTE</span>
+  Wireframe v1.0 — Chat screen. Toggle the four states above to see Day 1 empty, active history, voice recording, and food log confirmation. All content is representative placeholder. Colors are annotation indicators only — not final brand colors.
+</div>
+
+<script>
+const states = {
+  empty: {
+    sub: 'Your wellness companion · First session',
+    input: 'Ask Ryppl anything...',
+    thread: `
+      <div class="bubble-row">
+        <div class="bubble-avatar av-ai">R</div>
+        <div>
+          <div class="bubble bubble-ai" style="position:relative">
+            <div class="cbadge" style="background:#E84545;right:-8px;top:-8px">2</div>
+            Hi Yesh — I've connected to your Apple Health data and I'm ready to get started with you. I can see your recent sleep, activity, and heart rate trends. What's on your mind today?
+          </div>
+          <div class="bubble-time">Just now</div>
+          <div class="prompts-row" style="position:relative">
+            <div class="cbadge" style="background:#E89B2A;right:-8px;top:-8px">3</div>
+            <button class="prompt-chip">💤 How did I sleep last night?</button>
+            <button class="prompt-chip">🍎 Log my breakfast</button>
+            <button class="prompt-chip">🎯 What should I focus on today?</button>
+          </div>
+        </div>
+      </div>`,
+    sc: 'empty'
+  },
+  history: {
+    sub: 'Your wellness companion · Active',
+    input: 'Ask Ryppl anything...',
+    thread: `
+      <div class="date-divider"><div class="date-line"></div><span class="date-text">Yesterday</span><div class="date-line"></div></div>
+      <div class="bubble-row">
+        <div class="bubble-avatar av-ai">R</div>
+        <div>
+          <div class="bubble bubble-ai">Your HRV dropped 14% last night. You worked out after 8pm — that's the third time this week it's happened after an evening session. Try moving your workout earlier today.</div>
+          <div class="bubble-time">8:42 AM</div>
+        </div>
+      </div>
+      <div class="bubble-row user">
+        <div class="bubble-avatar av-user">Y</div>
+        <div>
+          <div class="bubble bubble-user">Got it — I'll try a morning walk instead</div>
+          <div class="bubble-time">8:44 AM</div>
+        </div>
+      </div>
+      <div class="bubble-row">
+        <div class="bubble-avatar av-ai">R</div>
+        <div>
+          <div class="bubble bubble-ai">Perfect. Even 20 minutes before 10am makes a measurable difference. I'll check in this afternoon.</div>
+          <div class="bubble-time">8:44 AM</div>
+        </div>
+      </div>
+      <div class="date-divider"><div class="date-line"></div><span class="date-text">Today</span><div class="date-line"></div></div>
+      <div class="bubble-row">
+        <div class="bubble-avatar av-ai">R</div>
+        <div>
+          <div class="bubble bubble-ai">Good morning Yesh — you slept 7h 24m and your HRV is back up 9%. The morning walk made a difference. How are you feeling?</div>
+          <div class="bubble-time">9:38 AM</div>
+        </div>
+      </div>
+      <div class="bubble-row user">
+        <div class="bubble-avatar av-user">Y</div>
+        <div>
+          <div class="bubble bubble-user">Feeling good actually! Had eggs and coffee for breakfast</div>
+          <div class="bubble-time">9:41 AM</div>
+        </div>
+      </div>
+      <div class="bubble-row">
+        <div class="bubble-avatar av-ai">R</div>
+        <div>
+          <div class="bubble bubble-ai">Great start. Logged: eggs and coffee — roughly 280 calories, 18g protein. Strong morning.</div>
+          <div class="bubble-time">9:41 AM</div>
+        </div>
+      </div>
+      <div class="bubble-row">
+        <div class="bubble-avatar av-ai">R</div>
+        <div>
+          <div class="typing"><div class="tydot"></div><div class="tydot"></div><div class="tydot"></div></div>
+        </div>
+      </div>`,
+    sc: 'history'
+  },
+  voice: {
+    sub: 'Listening · Speak now',
+    input: 'Listening...',
+    thread: `
+      <div class="date-divider"><div class="date-line"></div><span class="date-text">Today</span><div class="date-line"></div></div>
+      <div class="bubble-row">
+        <div class="bubble-avatar av-ai">R</div>
+        <div>
+          <div class="bubble bubble-ai">Good morning Yesh — your HRV is up 9% from yesterday. Great recovery. What's on your mind?</div>
+          <div class="bubble-time">9:38 AM</div>
+        </div>
+      </div>
+      <div class="bubble-row user">
+        <div class="bubble-avatar av-user">Y</div>
+        <div>
+          <div class="voice-card" style="position:relative">
+            <div class="cbadge" style="background:var(--accent);right:-8px;top:-8px">6</div>
+            <div class="voice-listening">🎙️ Listening...</div>
+            <div class="waveform">
+              <div class="wbar"></div><div class="wbar"></div><div class="wbar"></div>
+              <div class="wbar"></div><div class="wbar"></div><div class="wbar"></div>
+              <div class="wbar"></div><div class="wbar"></div><div class="wbar"></div>
+              <div class="wbar"></div><div class="wbar"></div>
+            </div>
+            <div class="voice-transcript">"I had a chicken sandwich for lunch and..."</div>
+            <div class="voice-stop">Tap mic to stop</div>
+          </div>
+        </div>
+      </div>`,
+    sc: 'voice'
+  },
+  food: {
+    sub: 'Your wellness companion · Active',
+    input: 'Ask Ryppl anything...',
+    thread: `
+      <div class="date-divider"><div class="date-line"></div><span class="date-text">Today</span><div class="date-line"></div></div>
+      <div class="bubble-row">
+        <div class="bubble-avatar av-ai">R</div>
+        <div>
+          <div class="bubble bubble-ai">Good morning Yesh — your HRV is up 9%. Great start. What did you have for lunch?</div>
+          <div class="bubble-time">9:38 AM</div>
+        </div>
+      </div>
+      <div class="bubble-row user">
+        <div class="bubble-avatar av-user">Y</div>
+        <div>
+          <div class="bubble bubble-user">I had a chicken sandwich and a sparkling water</div>
+          <div class="bubble-time">12:34 PM</div>
+        </div>
+      </div>
+      <div class="bubble-row">
+        <div class="bubble-avatar av-ai">R</div>
+        <div>
+          <div class="bubble bubble-ai" style="position:relative">
+            <div class="cbadge" style="background:#8B5CF6;right:-8px;top:-8px">4</div>
+            Got it — here's what I logged for you:
+            <div class="food-card">
+              <div class="food-card-title">🥪 Chicken sandwich + sparkling water</div>
+              <div class="food-macros">
+                <div class="macro-chip"><div class="macro-val">420</div><div class="macro-lbl">Cal</div></div>
+                <div class="macro-chip"><div class="macro-val">32g</div><div class="macro-lbl">Protein</div></div>
+                <div class="macro-chip"><div class="macro-val">38g</div><div class="macro-lbl">Carbs</div></div>
+              </div>
+              <div class="food-actions">
+                <button class="food-btn food-btn-confirm">✓ Confirm</button>
+                <button class="food-btn food-btn-edit">Edit</button>
+              </div>
+            </div>
+          </div>
+          <div class="bubble-time">12:34 PM</div>
+        </div>
+      </div>`,
+    sc: 'food'
+  }
+};
+
+function showState(key, btn) {
+  const s = states[key];
+  document.getElementById('chat-thread').innerHTML = s.thread;
+  document.getElementById('chat-sub').textContent = s.sub;
+  document.getElementById('input-placeholder').textContent = s.input;
+  document.querySelectorAll('.state-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['empty','history','voice','food'].forEach(k => {
+    const el = document.getElementById('sc-'+k);
+    if(el) el.classList.remove('active-state');
+  });
+  const sc = document.getElementById('sc-'+s.sc);
+  if(sc) sc.classList.add('active-state');
+  const thread = document.getElementById('chat-thread');
+  thread.scrollTop = thread.scrollHeight;
+}
+showState('empty', document.querySelector('.state-btn'));
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# ── ai-wellness planning hub — docs + specs only ──
+.DS_Store
+*.log
+
+# Local Claude Code settings (keep skills, ignore local permissions)
+.claude/settings.local.json
+
+# OpenAPI codegen output
+contracts/gen/
+contracts/node_modules/
+contracts/dist/
+
+# Temp / OS
+*.tmp
+~$*

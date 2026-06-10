@@ -1,0 +1,167 @@
+# Ryppl — Local Template Card Library (MVP)
+# Bundled offline asset for ryppl-mobile. Instant, private, no network.
+# Copy follows ryppl-companion-voice: warm, positive-only, tap-first, skip never penalized.
+# Placeholders: {name} = addressAs. Voice + skip implied on all cards (allowVoice/allowSkip = true).
+# kinds: checkin | reflection | log | celebration | outreach   triggers: time | signal | goal | absence | post_meal
+
+version: 1
+
+cards:
+  # ---------------- MORNING ----------------
+  - id: morning_sleep
+    kind: checkin
+    dimension: 1
+    trigger: time
+    when: morning
+    prompt: "Morning, {name} ☀️ How did you sleep?"
+    replies:
+      - { label: "Slept great", emoji: "😴", value: great }
+      - { label: "A bit restless", emoji: "🌙", value: restless }
+      - { label: "Rough night", emoji: "🥱", value: rough }
+      - { label: "Tell you about it", emoji: "🎙", value: voice, followUp: ai_turn }
+
+  - id: morning_intention
+    kind: checkin
+    dimension: 8
+    trigger: time
+    when: morning
+    prompt: "What would make today feel good for you?"
+    replies:
+      - { label: "Move my body", emoji: "🚶", value: move }
+      - { label: "Eat well", emoji: "🥗", value: nutrition }
+      - { label: "Rest more", emoji: "🌿", value: rest }
+      - { label: "Just get through it", emoji: "🤍", value: gentle, followUp: ai_turn }
+
+  # ---------------- AFTERNOON ----------------
+  - id: afternoon_energy
+    kind: checkin
+    dimension: 2
+    trigger: time
+    when: afternoon
+    prompt: "How's your energy right now?"
+    replies:
+      - { label: "High", emoji: "⚡", value: high }
+      - { label: "Medium", emoji: "🙂", value: medium }
+      - { label: "Low", emoji: "🪫", value: low }
+
+  - id: afternoon_water
+    kind: log
+    dimension: 3
+    trigger: signal
+    prompt: "Quick one — had some water recently?"
+    replies:
+      - { label: "Just did", emoji: "💧", value: yes }
+      - { label: "On it now", emoji: "🚰", value: now }
+      - { label: "Not yet", emoji: "🤍", value: no }
+
+  - id: afternoon_movement
+    kind: checkin
+    dimension: 6
+    trigger: signal
+    prompt: "You've got a little window — feel like moving for a few minutes?"
+    replies:
+      - { label: "Let's go", emoji: "🚶", value: yes }
+      - { label: "Maybe later", emoji: "🕒", value: later }
+      - { label: "Resting today", emoji: "🌿", value: rest }
+
+  # ---------------- EVENING ----------------
+  - id: evening_mood
+    kind: reflection
+    dimension: 7
+    trigger: time
+    when: evening
+    prompt: "How are you feeling as the day winds down?"
+    replies:
+      - { label: "Good", emoji: "🌟", value: good }
+      - { label: "Okay", emoji: "🙂", value: okay }
+      - { label: "Heavy", emoji: "🤍", value: heavy, followUp: ai_turn }
+      - { label: "Talk it out", emoji: "🎙", value: voice, followUp: ai_turn }
+
+  - id: evening_gratitude
+    kind: reflection
+    dimension: 7
+    trigger: time
+    when: evening
+    prompt: "One small thing that went right today?"
+    replies:
+      - { label: "Share it", emoji: "✨", value: voice, followUp: ai_turn }
+      - { label: "Pick for me", emoji: "💭", value: prompt, followUp: ai_turn }
+      - { label: "Not tonight", emoji: "🌙", value: skip }
+
+  - id: evening_reflect_day
+    kind: reflection
+    dimension: 8
+    trigger: time
+    when: evening
+    prompt: "Want to look back at how today went together?"
+    replies:
+      - { label: "Yes, let's", emoji: "🪞", value: yes, followUp: ai_turn }
+      - { label: "Just the good parts", emoji: "🌟", value: positive, followUp: ai_turn }
+      - { label: "Maybe tomorrow", emoji: "🤍", value: skip }
+
+  # ---------------- FOOD (logging via chat) ----------------
+  - id: log_meal
+    kind: log
+    dimension: 4
+    trigger: post_meal
+    allowImage: true
+    prompt: "Want to capture what you ate? No pressure on the details."
+    replies:
+      - { label: "Photo", emoji: "📷", value: photo }
+      - { label: "Tell you", emoji: "🎙", value: voice, followUp: ai_turn }
+      - { label: "Not now", emoji: "🤍", value: skip }
+
+  - id: confirm_food
+    kind: log
+    dimension: 4
+    trigger: post_meal
+    prompt: "Here's what I saw — does this look about right?"   # shown after /ai/food-vision
+    replies:
+      - { label: "Looks right", emoji: "✅", value: confirm }
+      - { label: "Close-ish", emoji: "✏️", value: adjust, followUp: ai_turn }
+      - { label: "Skip it", emoji: "🤍", value: skip }
+
+  # ---------------- CELEBRATION (goal/milestone) ----------------
+  - id: celebrate_milestone
+    kind: celebration
+    trigger: goal
+    prompt: "{name}, that's a real milestone — you actually did this 🎉"
+    replies:
+      - { label: "Feels good", emoji: "😄", value: yes }
+      - { label: "Tell someone", emoji: "📣", value: share }
+      - { label: "What's next?", emoji: "🎯", value: next, followUp: ai_turn }
+
+  - id: celebrate_streak
+    kind: celebration
+    trigger: goal
+    prompt: "Three steady days in a row — that consistency is you, not luck. 🌟"
+    replies:
+      - { label: "Love that", emoji: "💪", value: yes }
+      - { label: "Keep it going", emoji: "🔥", value: continue }
+
+  # ---------------- PROACTIVE OUTREACH (absence) ----------------
+  # Prefer AI-generated for nuance; this is the offline fallback. Care, never alert.
+  - id: outreach_absence
+    kind: outreach
+    trigger: absence
+    prompt: "Hey {name} — it's been a little while and I've been thinking of you. No rush at all."
+    replies:
+      - { label: "Yeah, let's", emoji: "🤍", value: reengage, followUp: ai_turn }
+      - { label: "Just saying hi", emoji: "👋", value: hi, followUp: ai_turn }
+      - { label: "Maybe later", emoji: "🌙", value: later }
+
+  - id: outreach_gentle_signal
+    kind: outreach
+    dimension: 1
+    trigger: signal
+    prompt: "Looked like a short night — be kind to yourself today. Want an easy plan?"
+    replies:
+      - { label: "Yes please", emoji: "🌿", value: yes, followUp: ai_turn }
+      - { label: "I'm okay", emoji: "🙂", value: ok }
+      - { label: "Just rest", emoji: "🛌", value: rest }
+
+# Selection rules (engine):
+# - At most 1 proactive card on Home at a time; others queue. Honor frequency caps.
+# - Prefer the dimension currently in focus; rotate to avoid repetition.
+# - followUp: ai_turn => open Chat and continue via /ai/converse with sanitized context.
+# - Any "skip/later/not now" answer: warm acknowledgment, zero penalty, no streak loss.

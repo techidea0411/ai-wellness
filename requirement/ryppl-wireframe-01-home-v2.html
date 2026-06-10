@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryppl — Home Screen Wireframe v2</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #EDEEF2;
+    --surface:  #FFFFFF;
+    --border:   #D8DAE5;
+    --border2:  #C4C7D8;
+    --text1:    #1A1D2E;
+    --text2:    #555A78;
+    --text3:    #9096B8;
+    --accent:   #4A5CF7;
+    --accent-l: #EEF0FE;
+    --green:    #1DA85A;
+    --green-l:  #E8F8EF;
+    --amber:    #E89B2A;
+    --amber-l:  #FEF5E7;
+    --comp:     #8B5CF6;
+    --comp-l:   #F3EFFE;
+    --teal:     #0D9488;
+    --teal-l:   #E0F7F5;
+    --rose:     #E84591;
+    --rose-l:   #FDE9F4;
+    --red:      #E84545;
+    --radius:   12px;
+    --phone-w:  320px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    padding: 32px 24px 60px;
+    color: var(--text1);
+  }
+
+  /* ── Page Header ── */
+  .page-header {
+    max-width: 1120px; margin: 0 auto 24px;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 24px;
+  }
+  .page-header h1 { font-size: 22px; font-weight: 600; color: var(--text1); }
+  .page-header p  { font-size: 13px; color: var(--text2); margin-top: 4px; line-height: 1.5; }
+  .doc-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .tag {
+    font-size: 11px; font-family: 'DM Mono', monospace;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text2); padding: 3px 8px; border-radius: 6px;
+  }
+  .tag.accent { background: var(--accent-l); border-color: #C0C6FB; color: var(--accent); }
+  .tag.comp   { background: var(--comp-l);   border-color: #D6C4FB; color: var(--comp); }
+
+  /* ── What's new banner ── */
+  .whats-new {
+    max-width: 1120px; margin: 0 auto 24px;
+    background: var(--green-l); border: 1px solid #A8E6C3;
+    border-radius: var(--radius); padding: 10px 16px;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .wn-badge {
+    font-size: 10px; font-weight: 600; font-family: 'DM Mono', monospace;
+    background: var(--green); color: white;
+    padding: 2px 7px; border-radius: 4px; white-space: nowrap; margin-top: 1px;
+  }
+  .wn-text { font-size: 12px; color: #0A5C30; line-height: 1.5; }
+
+  /* ── State Switcher ── */
+  .state-bar {
+    max-width: 1120px; margin: 0 auto 28px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .state-label { font-size: 12px; font-weight: 500; color: var(--text3); margin-right: 4px; font-family: 'DM Mono', monospace; }
+  .state-btn {
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    padding: 6px 14px; border-radius: 20px; border: 1.5px solid var(--border2);
+    background: var(--surface); color: var(--text2); cursor: pointer; transition: all .15s;
+  }
+  .state-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .state-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ── Layout ── */
+  .wireframe-layout {
+    max-width: 1120px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 340px 260px;
+    gap: 28px; align-items: start;
+  }
+
+  /* ── Phone Frame ── */
+  .phone-wrap { display: flex; justify-content: center; position: relative; }
+  .phone {
+    width: var(--phone-w); background: #1A1D2E; border-radius: 44px; padding: 14px;
+    box-shadow: 0 32px 80px rgba(26,29,46,.22), 0 2px 8px rgba(26,29,46,.12);
+  }
+  .phone-inner {
+    background: #F4F5F9; border-radius: 32px;
+    overflow: hidden; min-height: 640px; position: relative;
+  }
+
+  /* ── Status Bar ── */
+  .status-bar {
+    background: var(--surface); padding: 10px 18px 6px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .status-time { font-size: 13px; font-weight: 600; color: var(--text1); }
+  .status-icons { display: flex; gap: 4px; align-items: center; }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text1); }
+
+  /* ── App Header ── */
+  .app-header {
+    background: var(--surface); padding: 10px 18px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .greeting-row { display: flex; justify-content: space-between; align-items: center; }
+  .greeting-left {}
+  .greeting-text { font-size: 16px; font-weight: 600; color: var(--text1); }
+  .greeting-sub  { font-size: 11px; color: var(--text3); margin-top: 2px; font-family: 'DM Mono', monospace; }
+  .header-right  { display: flex; align-items: center; gap: 8px; }
+
+  /* Wellness Ring */
+  .wellness-ring-btn {
+    position: relative; cursor: pointer; width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    border: none; background: none; padding: 0;
+  }
+  .wellness-ring-btn:hover svg circle:last-child { opacity: .85; }
+  .ring-label {
+    position: absolute; font-size: 9px; font-weight: 700;
+    font-family: 'DM Mono', monospace; color: var(--accent); line-height: 1;
+  }
+
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--accent-l); border: 1.5px solid #C0C6FB;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; color: var(--accent);
+  }
+
+  /* ── Screen Body ── */
+  .screen-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 14px 16px; border: 1px solid var(--border); position: relative;
+  }
+  .card-label {
+    font-size: 9px; font-family: 'DM Mono', monospace; font-weight: 500;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--text3); margin-bottom: 6px;
+  }
+
+  /* Insight */
+  .insight-card { border-left: 3px solid var(--green); }
+  .insight-tag {
+    display: inline-block; font-size: 9px; font-family: 'DM Mono', monospace;
+    background: var(--green-l); color: var(--green); border-radius: 4px;
+    padding: 2px 6px; margin-bottom: 6px; font-weight: 500;
+  }
+  .insight-icon { font-size: 16px; margin-bottom: 4px; }
+  .insight-text { font-size: 13px; font-weight: 500; color: var(--text1); line-height: 1.45; }
+  .insight-sub  { font-size: 11px; color: var(--text3); margin-top: 5px; }
+
+  /* Milestone */
+  .milestone-card { border-left: 3px solid var(--accent); }
+  .milestone-meta { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+  .milestone-title { font-size: 12px; font-weight: 600; color: var(--text1); }
+  .milestone-chip {
+    font-size: 9px; font-family: 'DM Mono', monospace; font-weight: 500;
+    background: var(--accent-l); color: var(--accent);
+    padding: 2px 6px; border-radius: 4px;
+  }
+  .progress-track { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; margin: 8px 0 4px; }
+  .progress-fill  { height: 100%; background: linear-gradient(90deg, var(--accent), #7C8EFF); border-radius: 99px; transition: width .4s ease; }
+  .progress-meta  { display: flex; justify-content: space-between; }
+  .progress-meta span { font-size: 10px; color: var(--text3); font-family: 'DM Mono', monospace; }
+  .overall-goal {
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+  }
+  .og-label { font-size: 9px; font-family: 'DM Mono', monospace; color: var(--text3); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 5px; }
+  .og-track { height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .og-fill  { height: 100%; background: linear-gradient(90deg, var(--comp), #A78BFA); border-radius: 99px; transition: width .4s ease; }
+  .og-meta  { display: flex; justify-content: space-between; margin-top: 4px; }
+  .og-meta span { font-size: 10px; color: var(--text3); font-family: 'DM Mono', monospace; }
+  .milestone-note { font-size: 11px; color: var(--green); font-weight: 500; margin-top: 6px; }
+
+  /* Speak */
+  .speak-card {
+    background: var(--accent); border: none; cursor: pointer;
+    text-align: center; padding: 16px; transition: opacity .15s;
+  }
+  .speak-card:hover { opacity: .9; }
+  .speak-icon { font-size: 22px; margin-bottom: 4px; }
+  .speak-main { font-size: 14px; font-weight: 600; color: #fff; }
+  .speak-sub  { font-size: 11px; color: rgba(255,255,255,.7); margin-top: 2px; }
+
+  /* Metrics */
+  .metrics-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .metric-chip {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 8px; text-align: center;
+  }
+  .metric-val { font-size: 14px; font-weight: 600; color: var(--text1); }
+  .metric-lbl { font-size: 9px; color: var(--text3); margin-top: 2px; font-family: 'DM Mono', monospace; text-transform: uppercase; }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    background: var(--surface); border-top: 1px solid var(--border);
+    display: flex; justify-content: space-around; padding: 8px 0 12px; margin-top: 10px;
+  }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; flex: 1; }
+  .nav-icon { font-size: 18px; }
+  .nav-lbl  { font-size: 9px; color: var(--text3); font-family: 'DM Mono', monospace; }
+  .nav-item.active .nav-lbl { color: var(--accent); }
+  .nav-active-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+
+  /* ── Callout Badges ── */
+  .cbadge {
+    position: absolute; top: -8px; right: -8px;
+    width: 20px; height: 20px; border-radius: 50%;
+    font-size: 10px; font-weight: 700; font-family: 'DM Mono', monospace;
+    display: flex; align-items: center; justify-content: center;
+    color: white; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,.2);
+  }
+
+  /* ── Bottom Sheet Overlay ── */
+  .sheet-overlay {
+    position: absolute; inset: 0; background: rgba(26,29,46,.5);
+    border-radius: 32px; display: none; z-index: 20;
+    align-items: flex-end;
+  }
+  .sheet-overlay.open { display: flex; }
+  .bottom-sheet {
+    background: var(--surface); width: 100%; border-radius: 20px 20px 0 0;
+    padding: 0 0 16px; animation: slideUp .25s ease;
+    max-height: 88%;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+  }
+  .sheet-handle {
+    width: 36px; height: 4px; background: var(--border2);
+    border-radius: 99px; margin: 10px auto 0;
+  }
+  .sheet-header {
+    padding: 14px 18px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sheet-title { font-size: 14px; font-weight: 600; color: var(--text1); }
+  .sheet-sub   { font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .sheet-body  { padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+
+  /* Dimension Cards */
+  .dim-card {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface);
+  }
+  .dim-icon { font-size: 20px; width: 32px; text-align: center; flex-shrink: 0; }
+  .dim-body { flex: 1; }
+  .dim-name { font-size: 12px; font-weight: 600; color: var(--text1); }
+  .dim-momentum {
+    display: inline-block; font-size: 10px; font-weight: 500;
+    padding: 2px 7px; border-radius: 10px; margin-top: 3px;
+    font-family: 'DM Mono', monospace;
+  }
+  .mo-green  { background: var(--green-l);  color: var(--green); }
+  .mo-teal   { background: var(--teal-l);   color: var(--teal); }
+  .mo-accent { background: var(--accent-l); color: var(--accent); }
+  .mo-comp   { background: var(--comp-l);   color: var(--comp); }
+  .mo-amber  { background: var(--amber-l);  color: var(--amber); }
+  .mo-rose   { background: var(--rose-l);   color: var(--rose); }
+  .dim-ai { font-size: 9px; font-family: 'DM Mono', monospace; color: var(--text3); }
+  .sheet-manage {
+    margin: 4px 14px 0;
+    padding: 10px 0 0;
+    border-top: 1px dashed var(--border);
+    text-align: center;
+  }
+  .manage-btn {
+    font-size: 12px; font-weight: 500; color: var(--accent);
+    background: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ── Annotations Panel ── */
+  .annotations-panel { display: flex; flex-direction: column; gap: 12px; }
+  .panel-title {
+    font-size: 11px; font-family: 'DM Mono', monospace; font-weight: 500;
+    color: var(--text3); letter-spacing: .08em; text-transform: uppercase;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border); margin-bottom: 4px;
+  }
+  .ann-item { display: flex; gap: 10px; align-items: flex-start; }
+  .ann-num {
+    width: 20px; height: 20px; background: var(--red); color: white;
+    border-radius: 50%; font-size: 10px; font-weight: 700; font-family: 'DM Mono', monospace;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+  }
+  .ann-title { font-size: 12px; font-weight: 600; color: var(--text1); }
+  .ann-desc  { font-size: 11px; color: var(--text2); margin-top: 2px; line-height: 1.55; }
+
+  /* ── States Panel ── */
+  .states-panel { display: flex; flex-direction: column; gap: 10px; }
+  .state-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px 14px;
+  }
+  .state-card.active-state { border-color: var(--accent); background: var(--accent-l); }
+  .sc-title { font-size: 12px; font-weight: 600; color: var(--text1); display: flex; gap: 6px; align-items: center; }
+  .sc-desc  { font-size: 11px; color: var(--text2); margin-top: 5px; line-height: 1.5; }
+  .sc-tag {
+    font-size: 9px; font-family: 'DM Mono', monospace;
+    background: var(--border); color: var(--text2); padding: 1px 6px; border-radius: 4px;
+  }
+  .state-card.active-state .sc-tag { background: #C0C6FB; color: var(--accent); }
+
+  .design-rule {
+    background: var(--surface); border: 1px dashed var(--border2);
+    border-radius: var(--radius); padding: 12px 14px; margin-top: 4px;
+  }
+  .dr-title { font-size: 12px; font-weight: 600; color: var(--text1); margin-bottom: 4px; }
+  .dr-desc  { font-size: 11px; color: var(--text2); line-height: 1.6; }
+
+  /* ── Dimension Legend ── */
+  .dim-legend {
+    max-width: 1120px; margin: 28px auto 0;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 20px;
+  }
+  .dim-legend-title {
+    font-size: 11px; font-family: 'DM Mono', monospace; font-weight: 500;
+    color: var(--text3); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .dim-legend-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .dlg-item {
+    display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px;
+    border: 1px solid var(--border); border-radius: 10px;
+  }
+  .dlg-icon { font-size: 18px; flex-shrink: 0; }
+  .dlg-name { font-size: 12px; font-weight: 600; color: var(--text1); }
+  .dlg-label { font-size: 10px; color: var(--text2); margin-top: 2px; line-height: 1.4; }
+
+  /* ── Wireframe Note ── */
+  .wireframe-note {
+    max-width: 1120px; margin: 16px auto 0;
+    display: flex; gap: 8px; align-items: flex-start;
+    font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; line-height: 1.5;
+  }
+  .wf-label {
+    background: var(--amber); color: white; padding: 2px 7px;
+    border-radius: 4px; font-size: 10px; font-weight: 600; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div>
+    <h1>Ryppl — Screen 1 of 8: Home (v2)</h1>
+    <p>Primary app screen. Context-aware, time-aware. Wellness ring added to header. Dimension bottom sheet on ring tap.</p>
+    <div class="doc-meta">
+      <span class="tag accent">Wireframe v2.0</span>
+      <span class="tag comp">Mobile First · 390pt</span>
+      <span class="tag">Phase 1 · MVP</span>
+      <span class="tag">For UI Handoff</span>
+    </div>
+  </div>
+</div>
+
+<!-- What's New -->
+<div class="whats-new">
+  <span class="wn-badge">v2 CHANGES</span>
+  <span class="wn-text">Added wellness ring to header (tappable → dimension bottom sheet). Milestone card now shows both overall goal progress and active milestone. Dimension chips removed from screen body — accessed via ring only. Insight card now shows dimension tag.</span>
+</div>
+
+<!-- State Switcher -->
+<div class="state-bar">
+  <span class="state-label">Context state:</span>
+  <button class="state-btn active" onclick="setState('morning',this)">☀️ Morning</button>
+  <button class="state-btn" onclick="setState('afternoon',this)">🌤 Afternoon</button>
+  <button class="state-btn" onclick="setState('evening',this)">🌙 Evening</button>
+  <span style="margin-left:16px;font-size:12px;color:var(--text3);font-family:'DM Mono',monospace;">
+    Tap the <strong style="color:var(--accent)">wellness ring ⟳</strong> in the header to open dimensions
+  </span>
+</div>
+
+<!-- Wireframe Layout -->
+<div class="wireframe-layout">
+
+  <!-- Phone -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-inner">
+
+        <!-- Bottom Sheet Overlay -->
+        <div class="sheet-overlay" id="sheet-overlay" onclick="closeSheet(event)">
+          <div class="bottom-sheet" onclick="event.stopPropagation()">
+            <div class="sheet-handle"></div>
+            <div class="sheet-header">
+              <div class="sheet-title">Your wellness dimensions</div>
+              <div class="sheet-sub">AI suggested top 5 · ordered by priority</div>
+            </div>
+            <div class="sheet-body">
+
+              <div class="dim-card">
+                <div class="dim-icon">😴</div>
+                <div class="dim-body">
+                  <div class="dim-name">Sleep Quality</div>
+                  <span class="dim-momentum mo-green">Strong this week</span>
+                </div>
+                <div class="dim-ai">#1</div>
+              </div>
+
+              <div class="dim-card">
+                <div class="dim-icon">⚡</div>
+                <div class="dim-body">
+                  <div class="dim-name">Energy Levels</div>
+                  <span class="dim-momentum mo-teal">Building momentum</span>
+                </div>
+                <div class="dim-ai">#2</div>
+              </div>
+
+              <div class="dim-card">
+                <div class="dim-icon">🧠</div>
+                <div class="dim-body">
+                  <div class="dim-name">Mental Wellness</div>
+                  <span class="dim-momentum mo-comp">Good balance</span>
+                </div>
+                <div class="dim-ai">#3</div>
+              </div>
+
+              <div class="dim-card">
+                <div class="dim-icon">🔄</div>
+                <div class="dim-body">
+                  <div class="dim-name">Lifestyle Consistency</div>
+                  <span class="dim-momentum mo-accent">Great streak</span>
+                </div>
+                <div class="dim-ai">#4</div>
+              </div>
+
+              <div class="dim-card">
+                <div class="dim-icon">⚖️</div>
+                <div class="dim-body">
+                  <div class="dim-name">Weight Management</div>
+                  <span class="dim-momentum mo-amber">Moving forward</span>
+                </div>
+                <div class="dim-ai">#5</div>
+              </div>
+
+            </div>
+            <div class="sheet-manage">
+              <button class="manage-btn">⚙ Manage dimensions</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+          <span class="status-time" id="status-time">9:41</span>
+          <div class="status-icons">
+            <div class="status-dot"></div>
+            <div class="status-dot"></div>
+            <div class="status-dot"></div>
+          </div>
+        </div>
+
+        <!-- App Header -->
+        <div class="app-header">
+          <div class="greeting-row">
+            <div class="greeting-left">
+              <div class="greeting-text" id="greeting-text">Good morning, Yesh ☀️</div>
+              <div class="greeting-sub"  id="greeting-sub">Wednesday · May 28</div>
+            </div>
+            <div class="header-right">
+              <!-- Wellness Ring -->
+              <button class="wellness-ring-btn" onclick="openSheet()" title="View wellness dimensions">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                  <!-- Track -->
+                  <circle cx="20" cy="20" r="16" fill="none" stroke="#E8EAF5" stroke-width="4"/>
+                  <!-- Fill arc ~72% -->
+                  <circle cx="20" cy="20" r="16" fill="none" stroke="#4A5CF7" stroke-width="4"
+                    stroke-dasharray="72 29" stroke-dashoffset="25"
+                    stroke-linecap="round" transform="rotate(-90 20 20)"/>
+                </svg>
+                <span class="ring-label">78</span>
+              </button>
+              <div class="avatar">Y</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen Body -->
+        <div class="screen-body">
+
+          <!-- Insight Card -->
+          <div class="card insight-card" style="position:relative">
+            <div class="cbadge" style="background:var(--red)">1</div>
+            <div class="insight-tag" id="insight-tag">Sleep Quality</div>
+            <div class="insight-icon" id="insight-icon">🌟</div>
+            <div class="insight-text" id="insight-text">Your sleep was strong last night. HRV up 12% from your weekly average.</div>
+            <div class="insight-sub"  id="insight-sub">Based on Apple Health · 7h 24m sleep</div>
+          </div>
+
+          <!-- Milestone + Overall Goal Card -->
+          <div class="card milestone-card" style="position:relative">
+            <div class="cbadge" style="background:var(--accent)">2</div>
+            <div class="card-label">Active milestone</div>
+            <div class="milestone-meta">
+              <div class="milestone-title" id="milestone-title">Sleep consistency — this month</div>
+              <span class="milestone-chip" id="milestone-chip">On track</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill" style="width:70%"></div>
+            </div>
+            <div class="progress-meta">
+              <span id="progress-pct">70% complete</span>
+              <span id="progress-days">21 of 30 days</span>
+            </div>
+            <div class="milestone-note" id="milestone-note">✓ 3 weeks on track — keep the streak going</div>
+
+            <!-- Overall Goal -->
+            <div class="overall-goal">
+              <div class="og-label">Overall goal progress</div>
+              <div class="og-track">
+                <div class="og-fill" id="og-fill" style="width:42%"></div>
+              </div>
+              <div class="og-meta">
+                <span id="og-label-text">Improve sleep health</span>
+                <span id="og-pct">42% toward goal</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Speak Button -->
+          <div class="card speak-card" style="position:relative">
+            <div class="cbadge" style="background:var(--comp)">3</div>
+            <div class="speak-icon">🎙️</div>
+            <div class="speak-main" id="speak-text">Ask Ryppl anything</div>
+            <div class="speak-sub"  id="speak-sub">Speak or type · Your AI companion is listening</div>
+          </div>
+
+          <!-- Metrics Row -->
+          <div style="position:relative">
+            <div class="cbadge" style="position:absolute;top:-8px;right:-8px;background:var(--amber);z-index:2">4</div>
+            <div class="metrics-row">
+              <div class="metric-chip">
+                <div class="metric-val" id="m1-val">4.2K</div>
+                <div class="metric-lbl" id="m1-lbl">Steps</div>
+              </div>
+              <div class="metric-chip">
+                <div class="metric-val" id="m2-val">7h 24m</div>
+                <div class="metric-lbl" id="m2-lbl">Sleep</div>
+              </div>
+              <div class="metric-chip">
+                <div class="metric-val" id="m3-val">62</div>
+                <div class="metric-lbl" id="m3-lbl">HR Rest</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="bottom-nav" style="position:relative">
+          <div class="cbadge" style="position:absolute;top:-8px;right:-8px;background:var(--rose);z-index:2">5</div>
+          <div class="nav-item active">
+            <span class="nav-icon">🏠</span>
+            <div class="nav-active-dot"></div>
+            <span class="nav-lbl" style="color:var(--accent)">Home</span>
+          </div>
+          <div class="nav-item"><span class="nav-icon">💬</span><span class="nav-lbl">Chat</span></div>
+          <div class="nav-item"><span class="nav-icon">🎯</span><span class="nav-lbl">Goals</span></div>
+          <div class="nav-item"><span class="nav-icon">🍎</span><span class="nav-lbl">Food</span></div>
+          <div class="nav-item"><span class="nav-icon">📊</span><span class="nav-lbl">Metrics</span></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Annotations -->
+  <div class="annotations-panel">
+    <div class="panel-title">Component Notes</div>
+
+    <div class="ann-item">
+      <div class="ann-num" style="background:var(--red)">R</div>
+      <div>
+        <div class="ann-title">Wellness Ring (header)</div>
+        <div class="ann-desc">Circular arc in header shows composite wellness score across all active dimensions. Tapping opens the dimension bottom sheet. Score is a forward-looking indicator — always framed positively. No red states.</div>
+      </div>
+    </div>
+
+    <div class="ann-item">
+      <div class="ann-num" style="background:var(--red)">1</div>
+      <div>
+        <div class="ann-title">AI Insight Card</div>
+        <div class="ann-desc">Single positive insight grounded in the user's health data. Dimension tag (e.g. "Sleep Quality") shows which of the 9 dimensions this insight addresses. One insight per open — rotates through active dimensions.</div>
+      </div>
+    </div>
+
+    <div class="ann-item">
+      <div class="ann-num" style="background:var(--accent)">2</div>
+      <div>
+        <div class="ann-title">Milestone + Goal Card</div>
+        <div class="ann-desc">Two-layer progress. Top: active short-term milestone with progress bar. Below the dashed divider: overall long-term goal progress in a thinner purple bar. Both bars show forward momentum only — never a failure state.</div>
+      </div>
+    </div>
+
+    <div class="ann-item">
+      <div class="ann-num" style="background:var(--comp)">3</div>
+      <div>
+        <div class="ann-title">Speak / Type Button</div>
+        <div class="ann-desc">Primary interaction. Always central. Navigates to Chat screen in voice mode on tap. Prompt text changes contextually with morning/afternoon/evening state.</div>
+      </div>
+    </div>
+
+    <div class="ann-item">
+      <div class="ann-num" style="background:var(--amber)">4</div>
+      <div>
+        <div class="ann-title">Quick Metrics Strip</div>
+        <div class="ann-desc">Three metrics — secondary, glanceable only. Values reflect the user's active dimensions. Tapping any chip navigates to Metrics screen.</div>
+      </div>
+    </div>
+
+    <div class="ann-item">
+      <div class="ann-num" style="background:var(--rose)">5</div>
+      <div>
+        <div class="ann-title">Bottom Navigation</div>
+        <div class="ann-desc">Persistent across all core screens. Five destinations: Home, Chat, Goals, Food, Metrics.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Context States -->
+  <div class="states-panel">
+    <div class="panel-title">Context States</div>
+
+    <div class="state-card active-state" id="sc-morning">
+      <div class="sc-title">☀️ Morning <span class="sc-tag">Active</span></div>
+      <div class="sc-desc">Sleep and HRV insight. Dimension tag: Sleep Quality. Speak prompt: "How do I start today well?"</div>
+    </div>
+
+    <div class="state-card" id="sc-afternoon">
+      <div class="sc-title">🌤 Afternoon</div>
+      <div class="sc-desc">Activity and energy insight. Dimension tag: Energy Levels. Speak prompt: "Check in on my afternoon."</div>
+    </div>
+
+    <div class="state-card" id="sc-evening">
+      <div class="sc-title">🌙 Evening</div>
+      <div class="sc-desc">Pattern observation. Dimension tag: Lifestyle Consistency. Speak prompt: "Tell me how my day looked."</div>
+    </div>
+
+    <div class="design-rule">
+      <div class="dr-title">Positive reinforcement rule</div>
+      <div class="dr-desc">No red states anywhere on this screen. Progress bars always show what has been achieved, not what is missing. Momentum labels on dimension cards are always affirming — even when a dimension needs attention the label reads "New focus" or "Room to grow" — never a failure signal.</div>
+    </div>
+
+    <div class="design-rule">
+      <div class="dr-title">Bottom sheet — tap ring to open</div>
+      <div class="dr-desc">Ring in header is the only entry point to dimensions on the home screen. Bottom sheet slides up and shows 5 AI-ordered dimension cards with momentum labels. "Manage dimensions" link opens a reorder/add/remove screen. Tap outside or swipe down to close.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 9 Dimensions Legend -->
+<div class="dim-legend">
+  <div class="dim-legend-title">All 9 Wellness Dimensions — Full Framework</div>
+  <div class="dim-legend-grid">
+    <div class="dlg-item">
+      <div class="dlg-icon">😴</div>
+      <div><div class="dlg-name">Sleep Quality</div><div class="dlg-label">Duration, HRV, consistency, deep sleep ratio</div></div>
+    </div>
+    <div class="dlg-item">
+      <div class="dlg-icon">⚡</div>
+      <div><div class="dlg-name">Energy Levels</div><div class="dlg-label">Activity output, resting HR, daily readiness</div></div>
+    </div>
+    <div class="dlg-item">
+      <div class="dlg-icon">💧</div>
+      <div><div class="dlg-name">Hydration Awareness</div><div class="dlg-label">Daily intake tracking, nudge response rate</div></div>
+    </div>
+    <div class="dlg-item">
+      <div class="dlg-icon">⚖️</div>
+      <div><div class="dlg-name">Weight Management</div><div class="dlg-label">Weight trend, nutrition balance, goal trajectory</div></div>
+    </div>
+    <div class="dlg-item">
+      <div class="dlg-icon">🌿</div>
+      <div><div class="dlg-name">Inflammation Reduction</div><div class="dlg-label">Nutrition quality, recovery patterns, HRV trends</div></div>
+    </div>
+    <div class="dlg-item">
+      <div class="dlg-icon">💪</div>
+      <div><div class="dlg-name">Muscle Preservation</div><div class="dlg-label">Activity type, protein intake, consistency of movement</div></div>
+    </div>
+    <div class="dlg-item">
+      <div class="dlg-icon">🧠</div>
+      <div><div class="dlg-name">Mental Wellness</div><div class="dlg-label">Journal sentiment, stress indicators, sleep quality correlation</div></div>
+    </div>
+    <div class="dlg-item">
+      <div class="dlg-icon">🔄</div>
+      <div><div class="dlg-name">Lifestyle Consistency</div><div class="dlg-label">Daily habit streaks, goal completion rate, nudge response</div></div>
+    </div>
+    <div class="dlg-item">
+      <div class="dlg-icon">🌱</div>
+      <div><div class="dlg-name">Healthy Aging</div><div class="dlg-label">Long-term trend stability, vitals consistency, recovery rate</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wireframe-note">
+  <span class="wf-label">WF NOTE</span>
+  Wireframe v2 — layout and interaction intent only. Colors are annotation indicators not final brand colors. Ring score (78) and all content is representative placeholder. Tap the ring in the phone header to see the dimension bottom sheet interaction. Toggle morning/afternoon/evening to see context state changes.
+</div>
+
+<script>
+const states = {
+  morning: {
+    time:'9:41', greeting:'Good morning, Yesh ☀️', sub:'Wednesday · May 28',
+    insightTag:'Sleep Quality', insightIcon:'🌟',
+    insightText:'Your sleep was strong last night. HRV up 12% from your weekly average.',
+    insightSub:'Based on Apple Health · 7h 24m sleep',
+    milestoneTitle:'Sleep consistency — this month', milestoneChip:'On track',
+    progressPct:'70% complete', progressDays:'21 of 30 days', progressWidth:'70%',
+    milestoneNote:'✓ 3 weeks on track — keep the streak going',
+    ogLabel:'Improve sleep health', ogPct:'42% toward goal', ogWidth:'42%',
+    speakText:'Ask Ryppl anything', speakSub:'Speak or type · Your AI companion is listening',
+    m1:'4.2K', m1l:'Steps', m2:'7h 24m', m2l:'Sleep', m3:'62', m3l:'HR Rest',
+    activeState:'morning'
+  },
+  afternoon: {
+    time:'2:15', greeting:'Good afternoon, Yesh 🌤', sub:'Wednesday · May 28',
+    insightTag:'Energy Levels', insightIcon:'🏃',
+    insightText:'You are 2,800 steps away from your daily goal. A 25-minute walk gets you there.',
+    insightSub:'Steps goal: 8,000 · Current: 5,200 · On track',
+    milestoneTitle:'Daily activity — this week', milestoneChip:'Ahead',
+    progressPct:'65% complete', progressDays:'4 of 6 days active', progressWidth:'65%',
+    milestoneNote:'✓ Ahead of last week — great momentum',
+    ogLabel:'Boost energy levels', ogPct:'38% toward goal', ogWidth:'38%',
+    speakText:'How am I doing today?', speakSub:'Speak or type · Check in with Ryppl',
+    m1:'5.2K', m1l:'Steps', m2:'340', m2l:'Calories', m3:'64', m3l:'HR Rest',
+    activeState:'afternoon'
+  },
+  evening: {
+    time:'8:30', greeting:'Good evening, Yesh 🌙', sub:'Wednesday · May 28',
+    insightTag:'Lifestyle Consistency', insightIcon:'💡',
+    insightText:'Pattern spotted: energy is highest on days you walk before noon. Today was one of those days.',
+    insightSub:'Based on 14 days of activity and HR data',
+    milestoneTitle:'Weekly wellness consistency', milestoneChip:'Strong week',
+    progressPct:'82% complete', progressDays:'4 days strong', progressWidth:'82%',
+    milestoneNote:'✓ Best week in 3 weeks — great momentum',
+    ogLabel:'Build lifestyle consistency', ogPct:'51% toward goal', ogWidth:'51%',
+    speakText:'Tell me how my day looked', speakSub:'Reflect with Ryppl · Voice or text',
+    m1:'8.1K', m1l:'Steps', m2:'7h 24m', m2l:'Last night', m3:'61', m3l:'HR Rest',
+    activeState:'evening'
+  }
+};
+
+function setState(key, btn) {
+  const s = states[key];
+  document.getElementById('status-time').textContent   = s.time;
+  document.getElementById('greeting-text').textContent = s.greeting;
+  document.getElementById('greeting-sub').textContent  = s.sub;
+  document.getElementById('insight-tag').textContent   = s.insightTag;
+  document.getElementById('insight-icon').textContent  = s.insightIcon;
+  document.getElementById('insight-text').textContent  = s.insightText;
+  document.getElementById('insight-sub').textContent   = s.insightSub;
+  document.getElementById('milestone-title').textContent = s.milestoneTitle;
+  document.getElementById('milestone-chip').textContent  = s.milestoneChip;
+  document.getElementById('progress-pct').textContent  = s.progressPct;
+  document.getElementById('progress-days').textContent = s.progressDays;
+  document.getElementById('progress-fill').style.width = s.progressWidth;
+  document.getElementById('milestone-note').textContent = s.milestoneNote;
+  document.getElementById('og-label-text').textContent = s.ogLabel;
+  document.getElementById('og-pct').textContent        = s.ogPct;
+  document.getElementById('og-fill').style.width       = s.ogWidth;
+  document.getElementById('speak-text').textContent    = s.speakText;
+  document.getElementById('speak-sub').textContent     = s.speakSub;
+  document.getElementById('m1-val').textContent = s.m1; document.getElementById('m1-lbl').textContent = s.m1l;
+  document.getElementById('m2-val').textContent = s.m2; document.getElementById('m2-lbl').textContent = s.m2l;
+  document.getElementById('m3-val').textContent = s.m3; document.getElementById('m3-lbl').textContent = s.m3l;
+  document.querySelectorAll('.state-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['morning','afternoon','evening'].forEach(k => document.getElementById('sc-'+k).classList.remove('active-state'));
+  document.getElementById('sc-'+s.activeState).classList.add('active-state');
+}
+
+function openSheet()  { document.getElementById('sheet-overlay').classList.add('open'); }
+function closeSheet(e){ document.getElementById('sheet-overlay').classList.remove('open'); }
+</script>
+
+</body>
+</html>
